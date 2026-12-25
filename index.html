@@ -12,7 +12,26 @@
 <meta property="og:image" content="https://pandeyadhya18-blip.github.io/portfolio/assets/social-card.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" href="assets/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<style>
+/* Critical layout remains visible while the full stylesheet loads. */
+:root{color-scheme:dark;background:#080e19;color:#eef5ff;font-family:Inter,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#080e19;color:#eef5ff;line-height:1.6}
+a{color:inherit;text-decoration:none}.container{width:min(100% - 36px,1280px);margin-inline:auto}
+.header{background:#080e19;border-bottom:1px solid #253449}
+.header-inner{height:68px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:700}.cyan,h2 span,.hero h1 span{color:#50e5ff}
+.hero{background:radial-gradient(ellipse at 78% 35%,#10283b,transparent 48%),#080e19}
+.hero-layout{display:grid;gap:30px;padding:48px 0 28px;align-items:center}
+.hero h1{font-size:clamp(45px,10.8vw,100px);line-height:1;letter-spacing:-.06em;margin:22px 0}
+.identity,.lead{margin:10px 0}.lead,.muted{color:#a8b7cb}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-block;padding:11px 16px;border-radius:9px;font-weight:700}
+.primary{background:#50e5ff;color:#06202b}.secondary{border:1px solid #34465e;background:#121e2e}
+.visual{position:relative;height:300px;background:#0b1623;border:1px solid #284055;border-radius:18px;overflow:hidden}
+.visual canvas{position:absolute;inset:34px 0;width:100%;height:calc(100% - 68px)}
+.section{padding-block:54px}.section-title{margin-bottom:24px}
+@media(min-width:900px){.hero-layout{grid-template-columns:1fr 1fr;min-height:540px}.visual{height:400px}}
+</style>
+<link rel="stylesheet" href="styles.css?v=20261225-2">
 <title>Pandey Adhya | Data Analytics Portfolio</title>
 </head>
 <body>

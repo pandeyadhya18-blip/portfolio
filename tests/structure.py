@@ -1,6 +1,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import re, json
+from urllib.parse import urlsplit
 root=Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
     def __init__(self):
@@ -17,7 +18,7 @@ for ref in page.refs:
     if ref.startswith('#'):
         assert ref[1:] in page.ids, 'Missing anchor '+ref
     elif not re.match(r'^(https?:|mailto:|data:)',ref):
-        assert (root/ref).is_file(), 'Missing file '+ref
+        assert (root/urlsplit(ref).path).is_file(), 'Missing file '+ref
 js=(root/'app.js').read_text(encoding='utf-8-sig')
 for id in re.findall(r"\$\('([^']+)'\)",js):
     assert id in page.ids, 'Missing JS target '+id
