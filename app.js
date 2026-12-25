@@ -1,136 +1,221 @@
 (() => {
   'use strict';
-  const canvas = document.getElementById('orb');
-  const ctx = canvas.getContext('2d');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let playing = !reduce.matches, angle = .45, tilt = -.25, width = 0, height = 0, last = 0, dragging = false, prevX = 0, prevY = 0;
-  const motion = document.getElementById('motion');
-  function syncMotion() {
-    motion.textContent = playing ? 'Ⅱ' : '▶';
-    motion.setAttribute('aria-label', playing ? 'Pause animation' : 'Play animation');
-    motion.setAttribute('aria-pressed', String(!playing));
-  }
-  syncMotion();
-  motion.addEventListener('click', () => { playing = !playing; syncMotion(); });
-  function resize() {
-    const rect = canvas.getBoundingClientRect();
-    width = rect.width; height = rect.height;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  new ResizeObserver(resize).observe(canvas);
-  resize();
-  canvas.style.touchAction = 'pan-y';
-  canvas.addEventListener('pointerdown', e => { dragging = true; prevX = e.clientX; prevY = e.clientY; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    angle += (e.clientX - prevX) * .009;
-    tilt = Math.max(-1.1, Math.min(1.1, tilt + (e.clientY - prevY) * .006));
-    prevX = e.clientX; prevY = e.clientY;
+  const $ = id => document.getElementById(id);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  $('year').textContent = new Date().getFullYear();
+  const menu = $('menu-trigger'), nav = $('nav');
+  function closeMenu() { nav.classList.remove('open'); menu.setAttribute('aria-expanded','false'); }
+  menu.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded',String(open));
   });
-  for (const event of ['pointerup','pointercancel','lostpointercapture']) canvas.addEventListener(event, () => { dragging = false; });
-  const rings = 17, segments = 36;
-  function project(x, y, z) {
-    const a = x * Math.cos(angle) - z * Math.sin(angle);
-    const b = x * Math.sin(angle) + z * Math.cos(angle);
-    const c = y * Math.cos(tilt) - b * Math.sin(tilt);
-    const d = y * Math.sin(tilt) + b * Math.cos(tilt);
-    const scale = Math.min(width * .34, height * .42) * 3.8 / (3.8 - d);
-    return [width / 2 + a * scale, height / 2 + c * scale, d];
-  }
-  function draw(t) {
-    const dt = Math.min(40, t - (last || t)); last = t;
-    if (playing && !dragging) angle += dt * .00016;
-    ctx.clearRect(0, 0, width, height);
-    const cx = width / 2, cy = height / 2, r = Math.min(width * .34, height * .42);
-    const glow = ctx.createRadialGradient(cx,cy,r*.15,cx,cy,r*1.5);
-    glow.addColorStop(0,'rgba(55,205,192,.11)'); glow.addColorStop(.65,'rgba(40,136,173,.07)'); glow.addColorStop(1,'rgba(20,80,120,0)');
-    ctx.fillStyle = glow; ctx.fillRect(0,0,width,height);
-    ctx.save(); ctx.translate(cx,cy); ctx.rotate(-.22);
-    for (const factor of [1.12,1.23]) {
-      ctx.beginPath(); ctx.ellipse(0,0,r*factor,r*factor*.34,0,0,Math.PI*2);
-      ctx.strokeStyle = 'rgba(99,185,203,.18)'; ctx.lineWidth=1; ctx.stroke();
-    }
-    ctx.restore();
-    const points = [];
-    for (let i=1;i<=rings;i++) {
-      const lat = -Math.PI/2 + Math.PI * i / (rings+1);
-      const row = [];
-      for(let j=0;j<segments;j++) {
-        const lon = Math.PI*2*j/segments;
-        row.push(project(Math.cos(lat)*Math.cos(lon),Math.sin(lat),Math.cos(lat)*Math.sin(lon)));
-      }
-      points.push(row);
-    }
-    function edge(p,q) {
-      const depth = (p[2]+q[2])/2;
-      ctx.strokeStyle = 'rgba(77,220,205,' + (.07 + (depth+1)*.19).toFixed(3) + ')';
-      ctx.lineWidth = .75; ctx.beginPath(); ctx.moveTo(p[0],p[1]); ctx.lineTo(q[0],q[1]); ctx.stroke();
-    }
-    for(let i=0;i<rings;i++) for(let j=0;j<segments;j++) {
-      edge(points[i][j],points[i][(j+1)%segments]);
-      if(i<rings-1) edge(points[i][j],points[i+1][j]);
-    }
-    for(let i=1;i<rings;i+=2) for(let j=0;j<segments;j+=3) {
-      const p=points[i][j]; if(p[2]<-.2) continue;
-      ctx.beginPath(); ctx.arc(p[0],p[1],p[2]>.5?2:1.25,0,Math.PI*2);
-      ctx.fillStyle = p[2]>.5?'#9ff9e8':'#52c9c5'; ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
-  reduce.addEventListener('change', () => { playing = !reduce.matches; syncMotion(); });
-  const menu = document.querySelector('.menu-toggle'), nav = document.getElementById('navigation');
-  menu.addEventListener('click', () => { const open=nav.classList.toggle('open'); menu.setAttribute('aria-expanded',String(open)); });
-  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
-  const sections = ['home','lab','about'];
-  const observer = new IntersectionObserver(entries => {
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click',closeMenu));
+  document.addEventListener('keydown',e => { if(e.key==='Escape') closeMenu(); });
+  const sections = ['home','projects','lab','skills','journey','faq','contact'];
+  const sectionObserver = new IntersectionObserver(entries => {
     for(const entry of entries) if(entry.isIntersecting) {
-      nav.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+entry.target.id));
+      nav.querySelectorAll('a').forEach(a => {
+        if(a.hash === '#' + entry.target.id) a.setAttribute('aria-current','location');
+        else a.removeAttribute('aria-current');
+      });
     }
-  },{rootMargin:'-25% 0px -55% 0px'});
-  sections.forEach(id=>observer.observe(document.getElementById(id)));
-  document.getElementById('year').textContent = new Date().getFullYear();
-  const content = document.getElementById('lab-content');
-  let active='visual', chartType='line', cleaned=false;
-  const series = [32,45,39,58,53,71,66,82,75,90,86,98];
-  function chart() {
-    const x=i=>48+i*43, y=v=>210-v*1.8;
-    const pts=series.map((v,i)=>[x(i),y(v)]);
-    const path=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
-    const grid=[0,25,50,75,100].map(v=>'<line x1="48" y1="'+y(v)+'" x2="530" y2="'+y(v)+'" stroke="#26374b"/><text x="36" y="'+(y(v)+4)+'" text-anchor="end" fill="#93a8bd" font-size="11">'+v+'</text>').join('');
-    const labels=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].map((m,i)=>'<text x="'+x(i)+'" y="233" fill="#93a8bd" font-size="10" text-anchor="middle">'+m+'</text>').join('');
-    const marks=chartType==='line'
-      ? '<path d="'+path+' L 521 210 L 48 210 Z" fill="url(#area)"/><path d="'+path+'" fill="none" stroke="#56e3cf" stroke-width="3" stroke-linejoin="round"/>'+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#a4f8eb"/>').join('')
-      : pts.map(p=>'<rect x="'+(p[0]-10)+'" y="'+p[1]+'" width="20" height="'+(210-p[1])+'" rx="3" fill="#56e3cf" opacity=".85"/>').join('');
-    return '<svg class="chart" viewBox="0 0 550 245" role="img" aria-label="Sample monthly index from 32 in January to 98 in December"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#56e3cf" stop-opacity=".28"/><stop offset="1" stop-color="#56e3cf" stop-opacity=".01"/></linearGradient></defs>'+grid+marks+labels+'</svg>';
-  }
-  function render() {
-    if(active==='visual') {
-      content.innerHTML='<div class="lab-grid"><div class="lab-card"><h3>Monthly performance index</h3><p class="muted">Illustrative values · 12 months</p>'+chart()+'<div class="chart-controls"><button data-chart="line" aria-pressed="'+(chartType==='line')+'">Line</button><button data-chart="bar" aria-pressed="'+(chartType==='bar')+'">Bar</button></div></div><div class="code-card"><div class="mini-label" style="color:#56e3cf">PYTHON / MATPLOTLIB</div><h3>Visualize a trend</h3><p class="muted">A simple approach to plotting monthly observations.</p><pre>import matplotlib.pyplot as plt\n\nvalues = [32, 45, 39, 58, 53, 71,\n          66, 82, 75, 90, 86, 98]\nplt.plot(range(1, 13), values)\nplt.xlabel("Month")\nplt.ylabel("Index")\nplt.show()</pre></div></div>';
-    } else if(active==='clean') {
-      content.innerHTML='<div class="lab-grid"><div class="lab-card"><h3>Clean a sample dataset</h3><p class="muted">Remove duplicate records and standardize city labels.</p><table class="data-table"><thead><tr><th>ID</th><th>City</th><th>Value</th></tr></thead><tbody>'+(cleaned?'<tr><td>1</td><td>Delhi</td><td>42</td></tr><tr><td>2</td><td>Lucknow</td><td>58</td></tr>':'<tr><td>1</td><td> delhi </td><td>42</td></tr><tr><td>2</td><td>LUCKNOW</td><td>58</td></tr><tr><td>1</td><td> delhi </td><td>42</td></tr>')+'</tbody></table><button class="clean-btn" id="clean-toggle">'+(cleaned?'Reset sample':'Apply cleaning')+'</button></div><div class="code-card"><div class="mini-label" style="color:#56e3cf">PYTHON / PANDAS</div><h3>Clean and transform</h3><pre>df["city"] = (df["city"]\n    .str.strip()\n    .str.title())\ndf = df.drop_duplicates()</pre><p class="muted">Review duplicates and missing values before removing records in a real dataset.</p></div></div>';
-    } else {
-      content.innerHTML='<div class="lab-grid"><div class="lab-card"><h3>Revenue by category</h3><p class="muted">Illustrative SQL aggregation result</p><table class="data-table"><thead><tr><th>Category</th><th>Revenue</th></tr></thead><tbody><tr><td>Electronics</td><td>₹ 12,400</td></tr><tr><td>Books</td><td>₹ 8,200</td></tr><tr><td>Accessories</td><td>₹ 5,600</td></tr></tbody></table></div><div class="code-card"><div class="mini-label" style="color:#56e3cf">SQL / GROUP BY</div><h3>Aggregate sales</h3><pre>SELECT category,\n       SUM(amount) AS revenue\nFROM sales\nGROUP BY category\nORDER BY revenue DESC;</pre></div></div>';
-    }
-    content.querySelectorAll('[data-chart]').forEach(b=>b.addEventListener('click',()=>{chartType=b.dataset.chart;render();content.querySelector('[data-chart="'+chartType+'"]').focus();}));
-    const toggle=document.getElementById('clean-toggle');
-    if(toggle) toggle.addEventListener('click',()=>{cleaned=!cleaned;render();document.getElementById('clean-toggle').focus();});
-  }
-  const tabs=[...document.querySelectorAll('[data-tab]')];
-  function selectTab(b) {
-    active=b.dataset.tab; tabs.forEach(t=>{t.setAttribute('aria-selected',String(t===b));t.tabIndex=t===b?0:-1;}); render();
-  }
-  tabs.forEach((b,i)=>{
-    b.tabIndex=i===0?0:-1;
-    b.addEventListener('click',()=>selectTab(b));
-    b.addEventListener('keydown',e=>{
-      if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
-      e.preventDefault();
-      const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
-      selectTab(tabs[next]);tabs[next].focus();
-    });
+  }, {rootMargin:'-15% 0px -65% 0px'});
+  sections.forEach(id => sectionObserver.observe($(id)));
+
+  // A deterministic point field interpolates into an ordered chart.
+  const canvas = $('signal'), ctx = canvas.getContext('2d');
+  let w=0,h=0, progress=0, visible=true, paused=motion.matches, raf=0, pointer=null, start=performance.now();
+  const points = Array.from({length:52},(_,i) => {
+    const rand = n => { const v=Math.sin(n*127.1+311.7)*43758.5453; return v-Math.floor(v); };
+    const x=i/51;
+    const value=.12+.67*x+.08*Math.sin(x*12)+.035*Math.sin(x*31);
+    return {sx:rand(i+1),sy:rand(i+80),tx:x,ty:1-value, size:1.4+rand(i+160)*1.4};
   });
-  render();
+  function resize() {
+    const r=canvas.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2);
+    w=r.width; h=r.height;
+    canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    schedule();
+  }
+  function target() {
+    const hero=$('home').getBoundingClientRect();
+    const scroll=Math.max(0,Math.min(1,-hero.top/Math.max(1,hero.height*.65)));
+    const intro=paused?1:Math.min(1,(performance.now()-start)/1200);
+    return Math.min(1,.68*intro+.32*scroll);
+  }
+  function schedule() { if(!raf && visible) raf=requestAnimationFrame(draw); }
+  function draw() {
+    raf=0;
+    if(!w||!h||!visible) return;
+    const goal=paused?1:target();
+    progress=paused?goal:progress+(goal-progress)*.12;
+    ctx.clearRect(0,0,w,h);
+    const pad=Math.max(22,w*.065), top=14, bottom=h-22, span=w-pad*2;
+    ctx.strokeStyle='rgba(106,160,190,.18)'; ctx.lineWidth=1;
+    for(let i=0;i<=5;i++){
+      const y=top+(bottom-top)*i/5;
+      ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-pad,y);ctx.stroke();
+    }
+    for(let i=0;i<=8;i++){
+      const x=pad+span*i/8;
+      ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke();
+    }
+    const projected=points.map(p => {
+      let x=pad+span*(p.sx*(1-progress)+p.tx*progress);
+      let y=top+(bottom-top)*(p.sy*(1-progress)+p.ty*progress);
+      if(pointer&&!paused){
+        const dx=x-pointer.x,dy=y-pointer.y,dist=Math.hypot(dx,dy);
+        if(dist<65 && dist>0){const f=(65-dist)*.27;x+=dx/dist*f;y+=dy/dist*f;}
+      }
+      return [x,y,p.size];
+    });
+    if(progress>.5){
+      ctx.beginPath();
+      projected.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+      ctx.strokeStyle='rgba(80,229,255,'+((progress-.5)*1.25)+')';ctx.lineWidth=1.8;ctx.stroke();
+    }
+    projected.forEach((p,i)=>{
+      ctx.beginPath();ctx.arc(p[0],p[1],p[2],0,Math.PI*2);
+      ctx.fillStyle=i%11===0?'#ae9dff':'#50e5ff';ctx.fill();
+    });
+    ctx.fillStyle='#9ab0c8';ctx.font='9px monospace';
+    ctx.fillText('OBSERVATIONS',pad,h-5);
+    if(!paused && (performance.now()-start<1500 || Math.abs(goal-progress)>.001)) schedule();
+  }
+  function syncMotion(){
+    $('motion-toggle').textContent=paused?'Play animation':'Pause animation';
+    $('motion-toggle').setAttribute('aria-pressed',String(paused));
+    $('signal-state').textContent=paused?'STATIC':'LIVE';
+  }
+  $('motion-toggle').addEventListener('click',()=>{paused=!paused;syncMotion();schedule();});
+  motion.addEventListener('change',()=>{paused=motion.matches;syncMotion();schedule();});
+  $('visual').addEventListener('pointermove',e=>{
+    const r=canvas.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top};schedule();
+  });
+  $('visual').addEventListener('pointerleave',()=>{pointer=null;schedule();});
+  addEventListener('scroll',schedule,{passive:true});
+  new ResizeObserver(resize).observe(canvas);
+  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)schedule();}).observe($('visual'));
+  syncMotion();resize();
+
+  const {datasets,queries,normalize}=PortfolioLab;
+  let cleaned=false, engine=null, enginePromise=null, revision=0;
+  const raw=()=>datasets[$('dataset').value];
+  function showRows(rows){
+    const body=$('records');body.replaceChildren();
+    rows.forEach(row=>{
+      const tr=document.createElement('tr');
+      row.forEach(value=>{const td=document.createElement('td');td.textContent=value===null?'Missing':String(value);tr.append(td);});
+      body.append(tr);
+    });
+  }
+  function resetResult(){
+    revision++;
+    $('result').innerHTML='<p class="muted">Run a query to update the chart.</p>';
+    $('query-status').textContent=cleaned?'Ready to run a preset query.':'Clean the data, then run a query.';
+    $('run-query').disabled=!cleaned;
+    $('sql-code').textContent=queries[$('query').value];
+  }
+  function showData(){
+    const rows=cleaned?normalize(raw()):raw();
+    showRows(rows);
+    $('clean').textContent=cleaned?'Reset data':'Clean data';
+    $('clean-status').textContent=cleaned
+      ? 'After · '+rows.length+' valid rows. Labels standardized, duplicates and missing amounts removed.'
+      : 'Before · '+rows.length+' raw rows. Includes a duplicate and a missing amount.';
+    resetResult();
+  }
+  $('dataset').addEventListener('change',()=>{cleaned=false;showData();});
+  $('clean').addEventListener('click',()=>{cleaned=!cleaned;showData();});
+  $('query').addEventListener('change',resetResult);
+  document.querySelectorAll('[data-open-lab]').forEach(a=>a.addEventListener('click',()=>{$('query').value='totals';resetResult();}));
+  function loadEngine(){
+    if(enginePromise)return enginePromise;
+    enginePromise=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='assets/sql-wasm.js';
+      script.onload=()=>window.initSqlJs({locateFile:file=>'assets/'+file}).then(resolve,reject);
+      script.onerror=()=>reject(new Error('SQL engine could not load.'));
+      document.head.append(script);
+    }).catch(e=>{enginePromise=null;throw e;});
+    return enginePromise;
+  }
+  function showResult(rows){
+    const target=$('result');target.replaceChildren();
+    if(!rows.length){target.textContent='No rows returned.';return;}
+    const max=Math.max(...rows.map(r=>Number(r[1])),1);
+    const bars=document.createElement('div');bars.className='result-bars';
+    rows.forEach(([name,value])=>{
+      const row=document.createElement('div');row.className='bar-row';
+      const label=document.createElement('span');label.textContent=name;
+      const track=document.createElement('div');track.className='bar-track';track.setAttribute('aria-hidden','true');
+      const fill=document.createElement('div');fill.className='bar-fill';fill.style.width=(Number(value)/max*100)+'%';track.append(fill);
+      const number=document.createElement('span');number.textContent=String(value);
+      row.append(label,track,number);bars.append(row);
+    });
+    target.append(bars);
+  }
+  $('run-query').addEventListener('click',async()=>{
+    if(!cleaned)return;
+    const current=revision, rows=normalize(raw()), sql=queries[$('query').value];
+    $('run-query').disabled=true;$('query-status').textContent='Loading local SQLite engine…';
+    let db;
+    try{
+      engine=engine||await loadEngine();
+      db=new engine.Database();
+      db.run('CREATE TABLE records (id INTEGER, category TEXT, amount REAL)');
+      const stmt=db.prepare('INSERT INTO records VALUES (?, ?, ?)');
+      try{rows.forEach(row=>stmt.run(row));}finally{stmt.free();}
+      const result=db.exec(sql);
+      if(current!==revision)return;
+      showResult(result.length?result[0].values:[]);
+      $('query-status').textContent='Query completed in local SQLite.';
+    }catch(e){
+      if(current===revision)$('query-status').textContent='Unable to load the SQL engine. Open this site through GitHub Pages or a local web server.';
+    }finally{if(db)db.close();if(current===revision)$('run-query').disabled=!cleaned;}
+  });
+  showData();
+
+  const palette=$('palette'), search=$('command-search'), list=$('command-list');
+  const destinations=[['Overview','home'],['Projects','projects'],['Data Lab','lab'],['Skills','skills'],['Journey','journey'],['Ask about me','faq'],['Contact','contact']];
+  let previousFocus=null;
+  function renderCommands(){
+    const term=search.value.trim().toLowerCase();list.replaceChildren();
+    destinations.filter(([name])=>name.toLowerCase().includes(term)).forEach(([name,id])=>{
+      const a=document.createElement('a');a.href='#'+id;a.textContent=name+' →';
+      a.addEventListener('click',()=>{palette.close();$(id).setAttribute('tabindex','-1');$(id).focus({preventScroll:true});});
+      list.append(a);
+    });
+    if(!list.children.length)list.textContent='No matching sections.';
+  }
+  function openPalette(){
+    if(palette.open)return;
+    previousFocus=document.activeElement;search.value='';renderCommands();palette.showModal();search.focus();
+  }
+  $('command-trigger').addEventListener('click',openPalette);
+  $('close-palette').addEventListener('click',()=>palette.close());
+  palette.addEventListener('close',()=>{if(previousFocus && !palette.dataset.jumping)previousFocus.focus();delete palette.dataset.jumping;});
+  list.addEventListener('click',e=>{if(e.target.closest('a'))palette.dataset.jumping='1';});
+  search.addEventListener('input',renderCommands);
+  search.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=list.querySelector('a');if(a){e.preventDefault();a.click();}}});
+  document.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette();}
+  });
+
+  let faqPromise;
+  function getFaq(){
+    if(!faqPromise)faqPromise=fetch('faq.json').then(r=>{if(!r.ok)throw new Error();return r.json();}).catch(e=>{faqPromise=null;throw e;});
+    return faqPromise;
+  }
+  async function answer(question){
+    $('question').value=question;$('answer').textContent='Looking in the local FAQ…';
+    try{
+      const faq=await getFaq(), words=question.toLowerCase().match(/[a-z0-9]+/g)||[];
+      const ranked=faq.map(item=>({item,score:item.keywords.reduce((n,k)=>n+(question.toLowerCase().includes(k)?(k.includes(' ')?3:1):0),0)})).sort((a,b)=>b.score-a.score);
+      $('answer').textContent=words.length && ranked[0].score>0?ranked[0].item.answer:'I do not have that information in the local FAQ. Try asking about tools, internship, education or projects.';
+    }catch(e){$('answer').textContent='The local FAQ could not be loaded. Please open the site through a web server.';}
+  }
+  $('faq-form').addEventListener('submit',e=>{e.preventDefault();answer($('question').value);});
+  document.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>answer(b.dataset.question)));
 })();

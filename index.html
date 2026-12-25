@@ -4,64 +4,133 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080e19">
-<meta name="description" content="Pandey Adhya — Data Analytics Intern. Explore interactive data experiences, tools and analytics demos.">
+<meta name="description" content="Pandey Adhya, Data Analytics Intern at DSWALLAH. Explore interactive data analysis, Python, SQL and business intelligence work.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pandey Adhya | Data Analytics Portfolio">
+<meta property="og:description" content="Data becomes intelligence. Explore an interactive analytics lab, skills and professional journey.">
+<meta property="og:url" content="https://pandeyadhya18-blip.github.io/portfolio/">
+<meta property="og:image" content="https://pandeyadhya18-blip.github.io/portfolio/assets/social-card.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="assets/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
 <title>Pandey Adhya | Data Analytics Portfolio</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="nav-wrap">
-    <a class="brand" href="#home" aria-label="Pandey Adhya home"><span class="brand-icon"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 27 16 7h5l10 20h-6l-6.5-14-7.5 14z" fill="currentColor"/><path d="M13 23h12" stroke="currentColor" stroke-width="3"/></svg></span><span>ADHYA<span class="brand-dot">.</span></span></a>
-    <nav id="navigation" aria-label="Main navigation">
-      <a href="#home" class="active">Overview</a><a href="#lab">Data Lab</a><a href="#about">About</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label="Pandey Adhya home"><span class="mark" aria-hidden="true">A</span><span>ADHYA<span class="cyan">.</span></span></a>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="#projects">Projects</a><a href="#lab">Data Lab</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
     </nav>
-    <a class="nav-contact" href="#contact">Let's connect <span aria-hidden="true">↗</span></a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <div class="header-actions">
+      <button class="command-trigger" id="command-trigger" type="button" aria-label="Open command palette"><span aria-hidden="true">⌕</span><kbd>Ctrl K</kbd></button>
+      <button class="menu-trigger" id="menu-trigger" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
   </div>
 </header>
-<main>
-<section id="home" class="hero">
-  <div class="hero-grid"></div>
-  <div class="hero-inner wrap">
+<main id="main">
+<section class="hero" id="home">
+  <div class="container hero-layout">
     <div class="hero-copy">
-      <div class="eyebrow"><span class="pulse"></span> DATA ANALYTICS PORTFOLIO</div>
-      <h1>Pandey Adhya<span class="title-dot">.</span></h1>
-      <p class="hero-lead">Turning data into <span>clearer decisions.</span></p>
-      <p class="intro">Data Analytics Intern at DSWALLAH. Exploring the intersection of Python, business intelligence and visual storytelling.</p>
-      <div class="actions"><a class="primary-btn" href="#lab">Explore Data Lab <span>↗</span></a><a class="secondary-btn" href="#contact">Get in touch <span>→</span></a></div>
+      <div class="eyebrow"><span class="status-dot"></span> DATA ANALYTICS PORTFOLIO</div>
+      <h1>Data becomes<br><span>intelligence.</span></h1>
+      <p class="identity">Pandey Adhya <span> / </span> Data Analytics Intern</p>
+      <p class="lead">I explore data with Python, SQL and Power BI to turn complex information into clear, actionable insights.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View Projects <span aria-hidden="true">↗</span></a>
+        <a class="btn secondary" href="assets/Pandey-Adhya-Resume.pdf" download>Download Resume <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
-    <div class="orb-panel" aria-label="Animated abstract data network">
-      <div class="panel-top"><span><i></i> NETWORK VISUALIZATION</span><button id="motion" type="button" aria-label="Pause animation" aria-pressed="false">Ⅱ</button></div>
-      <canvas id="orb" aria-hidden="true"></canvas>
-      <div class="panel-bottom"><span>FIG. 01 / DATA NETWORK</span><span class="live"><i></i> LIVE RENDER</span></div>
+    <div class="visual" id="visual" aria-hidden="true">
+      <div class="visual-head"><span><i></i> SIGNAL / 001</span><span>DATA VISUALIZATION</span></div>
+      <canvas id="signal"></canvas>
+      <div class="visual-foot"><span>SCATTER → TREND</span><span id="signal-state">LIVE</span></div>
     </div>
   </div>
-  <div class="wrap hero-foot"><span>01 / OVERVIEW</span><a href="#lab">SCROLL TO EXPLORE <b>↓</b></a></div>
+  <div class="container hero-meta"><span>01 / INTRODUCTION</span><button id="motion-toggle" type="button">Pause animation</button></div>
 </section>
-<section class="tool-strip" aria-label="Analytics tools"><div class="wrap tools"><span class="strip-label">TOOLKIT</span><span>Python</span><span>SQL</span><span>Power BI</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span></div></section>
-<section id="lab" class="section wrap">
-  <div class="section-kicker"><span class="line"></span> 02 / INTERACTIVE WORKSPACE</div>
-  <div class="section-heading"><div><h2>Data Lab<span class="title-dot">.</span></h2><p>Explore a practical analytics workflow through interactive examples.</p></div><span class="demo-badge">SAMPLE DATA</span></div>
-  <div class="lab-shell">
-    <div class="tabs" role="tablist" aria-label="Data lab examples">
-      <button role="tab" aria-selected="true" data-tab="visual">01 <b>Visualization</b></button>
-      <button role="tab" aria-selected="false" data-tab="clean">02 <b>Data cleaning</b></button>
-      <button role="tab" aria-selected="false" data-tab="sql">03 <b>SQL analysis</b></button>
-    </div>
-    <div class="lab-content" id="lab-content" role="tabpanel"></div>
+<div class="tool-bar"><div class="container tool-list"><span class="mono dim">TOOLKIT</span><span>Python</span><span>SQL</span><span>Power BI</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span></div></div>
+<section class="section container" id="projects">
+  <div class="section-label">02 / SELECTED WORK</div>
+  <div class="section-title"><h2>Projects<span>.</span></h2><p>Explore the working demo and the structure for upcoming case studies.</p></div>
+  <div class="project-grid">
+    <article class="project featured" id="project-lab">
+      <div class="project-art" aria-hidden="true"><div class="art-grid"></div><svg viewBox="0 0 320 112"><path d="M12 90 L55 72 L95 81 L135 48 L175 57 L216 29 L255 36 L308 12" fill="none" stroke="#50e5ff" stroke-width="3"/><g fill="#50e5ff"><circle cx="55" cy="72" r="4"/><circle cx="135" cy="48" r="4"/><circle cx="216" cy="29" r="4"/><circle cx="308" cy="12" r="4"/></g></svg></div>
+      <div class="project-body"><div class="tag">01 / WORKING DEMO</div><h3>Interactive Data Lab</h3>
+      <p>A browser-based sample analytics workflow with cleaning, SQL and charts.</p>
+      <details><summary>Read case study</summary><dl class="case-list">
+        <dt>Problem</dt><dd>Make data preparation and aggregation easy to inspect.</dd>
+        <dt>Data</dt><dd>Clearly labelled synthetic retail, support and inventory datasets.</dd>
+        <dt>Method</dt><dd>Normalize records, remove duplicate IDs, run preset SQLite queries and chart results.</dd>
+        <dt>Insight</dt><dd>Duplicate records can inflate totals before cleaning.</dd>
+        <dt>Business impact</dt><dd>Demonstrates a repeatable quality check for reporting. No measured business outcome is claimed.</dd>
+        <dt>Sample chart</dt><dd><img class="case-chart" src="examples/retail-summary.png" alt="Bar chart of synthetic retail totals by category" loading="lazy" width="1050" height="600"></dd>
+      </dl></details>
+      <div class="project-links"><a href="#lab">Open Data Lab ↗</a><a href="https://github.com/pandeyadhya18-blip/portfolio">GitHub ↗</a></div></div>
+    </article>
+    <article class="project pending" id="case-02"><div class="pending-art" aria-hidden="true">02 / CASE STUDY</div><div class="project-body"><div class="tag muted-tag">DETAILS PENDING</div><h3>Case study 02</h3><p>TODO: Add a verified project and its repository.</p><details><summary>Required details</summary><p>TODO: Problem, dataset source, method, dashboard or chart, insight, business impact and GitHub link.</p></details></div></article>
+    <article class="project pending"><div class="pending-art" aria-hidden="true">03 / CASE STUDY</div><div class="project-body"><div class="tag muted-tag">DETAILS PENDING</div><h3>Case study 03</h3><p>TODO: Add a verified project and its repository.</p><details><summary>Required details</summary><p>TODO: Problem, dataset source, method, dashboard or chart, insight, business impact and GitHub link.</p></details></div></article>
   </div>
 </section>
-<section id="about" class="about-section"><div class="wrap about-grid">
-  <div><div class="section-kicker"><span class="line"></span> 03 / PROFILE</div><h2>About me<span class="title-dot">.</span></h2></div>
-  <div class="about-copy"><p>I'm Pandey Adhya, an aspiring Data Analyst and Data Analytics Intern at DSWALLAH. I enjoy working with data to uncover patterns and communicate findings clearly.</p><p>My focus is building practical skills in data cleaning, transformation, exploratory analysis and visualization.</p>
-  <div class="skill-tags"><span>Data Analytics</span><span>Data Cleaning</span><span>Data Transformation</span><span>Data Visualization</span><span>Python</span><span>SQL</span><span>Power BI</span></div></div>
+<section class="section tinted" id="lab">
+  <div class="container">
+    <div class="section-label">03 / INTERACTIVE WORKSPACE</div>
+    <div class="section-title"><h2>Data Lab<span>.</span></h2><p>Explore sample records, clean them and run real preset SQL locally.</p></div>
+    <div class="lab">
+      <div class="lab-toolbar"><label for="dataset">Sample dataset</label><select id="dataset"><option value="retail">Retail sales</option><option value="support">Support tickets</option><option value="inventory">Inventory movements</option></select><span class="tag">SYNTHETIC DATA</span></div>
+      <div class="lab-grid">
+        <div class="lab-card"><div class="card-head"><div><span class="mono dim">01 / PREPARATION</span><h3>Before &amp; after</h3></div><button class="small-btn" id="clean" type="button">Clean data</button></div>
+          <p id="clean-status" class="muted" aria-live="polite"></p>
+          <div class="table-scroll"><table><caption class="sr-only">Sample records</caption><thead><tr><th scope="col">ID</th><th scope="col">Category</th><th scope="col">Amount</th></tr></thead><tbody id="records"></tbody></table></div>
+        </div>
+        <div class="lab-card"><div class="card-head"><div><span class="mono dim">02 / QUERY</span><h3>SQL explorer</h3></div></div>
+          <label for="query">Preset query</label><select id="query"><option value="totals">Total by category</option><option value="counts">Record count</option><option value="average">Average amount</option></select>
+          <pre id="sql-code"></pre><button class="small-btn" id="run-query" type="button">Run query</button>
+          <p id="query-status" class="muted" aria-live="polite">Clean the data, then run a query.</p>
+        </div>
+      </div>
+      <div class="lab-result"><h3>Query result</h3><div id="result" aria-live="polite"><p class="muted">Run a query to update the chart.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="section container" id="skills">
+  <div class="section-label">04 / CAPABILITIES</div>
+  <div class="section-title"><h2>Skills<span>.</span></h2><p>Tools grouped by task. The links lead to available demonstrations or clearly marked proof gaps.</p></div>
+  <div class="skills-grid">
+    <article class="skill-card"><span class="mono dim">PREPARE</span><h3>Data preparation</h3><p>Python, Pandas, NumPy</p><a href="#project-lab">Project: Data Lab ↗</a><a href="examples/data_workflow.py">Python source ↗</a></article>
+    <article class="skill-card"><span class="mono dim">QUERY</span><h3>Data querying</h3><p>SQL, aggregation</p><a href="#project-lab">Project: Data Lab ↗</a><a href="examples/queries.sql">SQL source ↗</a></article>
+    <article class="skill-card"><span class="mono dim">COMMUNICATE</span><h3>Visualization</h3><p>Power BI, Matplotlib</p><a href="examples/retail-summary.png">Matplotlib sample chart ↗</a><a href="#case-02">Power BI proof pending ↗</a></article>
+  </div>
+</section>
+<section class="section tinted" id="journey"><div class="container journey-layout">
+  <div><div class="section-label">05 / BACKGROUND</div><h2>Journey<span>.</span></h2></div>
+  <ol class="timeline">
+    <li><span class="mono dim">DEC 2026 – PRESENT</span><h3>Data Analytics Intern</h3><p>DSWALLAH</p></li>
+    <li><span class="mono dim">MAY 2024 – JUL 2025</span><h3>Higher Secondary Education</h3><p>Sudhakar Mahila P.G. Colleg, Khajuri, Varanasi</p></li>
+    <li><span class="mono dim">PENDING</span><h3>Certifications</h3><p>TODO: Add verified certifications and credential links.</p></li>
+  </ol>
 </div></section>
-<section id="contact" class="contact-section wrap"><div class="section-kicker"><span class="line"></span> 04 / CONTACT</div><h2>Let's connect<span class="title-dot">.</span></h2><p>Connect with me to discuss data analytics and learning opportunities.</p>
-<div class="actions"><a class="primary-btn" href="https://www.linkedin.com/in/pandey-adhya-a54016458/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a><a class="secondary-btn" href="https://github.com/pandeyadhya18-blip" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a></div>
+<section class="section container" id="faq">
+  <div class="section-label">06 / LOCAL FAQ</div>
+  <div class="section-title"><h2>Ask about me<span>.</span></h2><p>Answers come from a local FAQ file. No external AI service is used.</p></div>
+  <div class="faq-box"><form id="faq-form"><label for="question">Your question</label><div class="faq-input"><input id="question" maxlength="160" placeholder="What tools does Pandey use?" required><button class="small-btn" type="submit">Ask</button></div></form>
+    <div class="suggestions"><button type="button" data-question="What tools do you use?">Tools</button><button type="button" data-question="Where do you work?">Internship</button><button type="button" data-question="What projects are available?">Projects</button></div>
+    <p id="answer" class="answer" aria-live="polite">Choose a question or type your own.</p>
+  </div>
 </section>
+<section class="section tinted" id="contact"><div class="container contact-layout">
+  <div><div class="section-label">07 / CONTACT</div><h2>Let's connect<span>.</span></h2><p class="muted">Connect about data analytics opportunities.</p></div>
+  <div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/pandey-adhya-a54016458/">LinkedIn ↗</a><a class="btn secondary" href="https://github.com/pandeyadhya18-blip">GitHub ↗</a><a class="btn secondary" href="assets/Pandey-Adhya-Resume.pdf" download>Resume ↓</a><span class="contact-todo">Email · TODO: add public contact address</span></div>
+</div></section>
 </main>
-<footer><div class="wrap"><span>© <span id="year"></span> Pandey Adhya</span><a href="#home">Back to top ↑</a></div></footer>
-<script src="app.js"></script>
+<footer><div class="container footer-inner"><span>© <span id="year"></span> Pandey Adhya</span><a href="#home">Back to top ↑</a></div></footer>
+<dialog id="palette" aria-labelledby="palette-title">
+  <div class="palette-head"><h2 id="palette-title">Jump to section</h2><button id="close-palette" type="button" aria-label="Close command palette">Esc</button></div>
+  <label class="sr-only" for="command-search">Search sections</label><input id="command-search" placeholder="Search sections…" autocomplete="off">
+  <div id="command-list"></div>
+</dialog>
+<script src="lab-core.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>
-
