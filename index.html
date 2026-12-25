@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e19">
+<meta name="description" content="Pandey Adhya — Data Analytics Intern. Explore interactive data experiences, tools and analytics demos.">
+<title>Pandey Adhya | Data Analytics Portfolio</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="#home" aria-label="Pandey Adhya home"><span class="brand-icon"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 27 16 7h5l10 20h-6l-6.5-14-7.5 14z" fill="currentColor"/><path d="M13 23h12" stroke="currentColor" stroke-width="3"/></svg></span><span>ADHYA<span class="brand-dot">.</span></span></a>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="#home" class="active">Overview</a><a href="#lab">Data Lab</a><a href="#about">About</a>
+    </nav>
+    <a class="nav-contact" href="#contact">Let's connect <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main>
+<section id="home" class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="pulse"></span> DATA ANALYTICS PORTFOLIO</div>
+      <h1>Pandey Adhya<span class="title-dot">.</span></h1>
+      <p class="hero-lead">Turning data into <span>clearer decisions.</span></p>
+      <p class="intro">Data Analytics Intern at DSWALLAH. Exploring the intersection of Python, business intelligence and visual storytelling.</p>
+      <div class="actions"><a class="primary-btn" href="#lab">Explore Data Lab <span>↗</span></a><a class="secondary-btn" href="#contact">Get in touch <span>→</span></a></div>
+    </div>
+    <div class="orb-panel" aria-label="Animated abstract data network">
+      <div class="panel-top"><span><i></i> NETWORK VISUALIZATION</span><button id="motion" type="button" aria-label="Pause animation" aria-pressed="false">Ⅱ</button></div>
+      <canvas id="orb" aria-hidden="true"></canvas>
+      <div class="panel-bottom"><span>FIG. 01 / DATA NETWORK</span><span class="live"><i></i> LIVE RENDER</span></div>
+    </div>
+  </div>
+  <div class="wrap hero-foot"><span>01 / OVERVIEW</span><a href="#lab">SCROLL TO EXPLORE <b>↓</b></a></div>
+</section>
+<section class="tool-strip" aria-label="Analytics tools"><div class="wrap tools"><span class="strip-label">TOOLKIT</span><span>Python</span><span>SQL</span><span>Power BI</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span></div></section>
+<section id="lab" class="section wrap">
+  <div class="section-kicker"><span class="line"></span> 02 / INTERACTIVE WORKSPACE</div>
+  <div class="section-heading"><div><h2>Data Lab<span class="title-dot">.</span></h2><p>Explore a practical analytics workflow through interactive examples.</p></div><span class="demo-badge">SAMPLE DATA</span></div>
+  <div class="lab-shell">
+    <div class="tabs" role="tablist" aria-label="Data lab examples">
+      <button role="tab" aria-selected="true" data-tab="visual">01 <b>Visualization</b></button>
+      <button role="tab" aria-selected="false" data-tab="clean">02 <b>Data cleaning</b></button>
+      <button role="tab" aria-selected="false" data-tab="sql">03 <b>SQL analysis</b></button>
+    </div>
+    <div class="lab-content" id="lab-content" role="tabpanel"></div>
+  </div>
+</section>
+<section id="about" class="about-section"><div class="wrap about-grid">
+  <div><div class="section-kicker"><span class="line"></span> 03 / PROFILE</div><h2>About me<span class="title-dot">.</span></h2></div>
+  <div class="about-copy"><p>I'm Pandey Adhya, an aspiring Data Analyst and Data Analytics Intern at DSWALLAH. I enjoy working with data to uncover patterns and communicate findings clearly.</p><p>My focus is building practical skills in data cleaning, transformation, exploratory analysis and visualization.</p>
+  <div class="skill-tags"><span>Data Analytics</span><span>Data Cleaning</span><span>Data Transformation</span><span>Data Visualization</span><span>Python</span><span>SQL</span><span>Power BI</span></div></div>
+</div></section>
+<section id="contact" class="contact-section wrap"><div class="section-kicker"><span class="line"></span> 04 / CONTACT</div><h2>Let's connect<span class="title-dot">.</span></h2><p>Connect with me to discuss data analytics and learning opportunities.</p>
+<div class="actions"><a class="primary-btn" href="https://www.linkedin.com/in/pandey-adhya-a54016458/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a><a class="secondary-btn" href="https://github.com/pandeyadhya18-blip" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a></div>
+</section>
+</main>
+<footer><div class="wrap"><span>© <span id="year"></span> Pandey Adhya</span><a href="#home">Back to top ↑</a></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
+
